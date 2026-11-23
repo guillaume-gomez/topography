@@ -14,7 +14,7 @@ function useExportShapes({ width, height }: UseExportShapesParams) {
 
   function layersByElevation(shapes: Shape[]): Shape[][] {
     const groups = groupBy(shapes, "elevation");
-    return groups;
+    return Object.values(groups);
   }
 
   function layerToSvg(shapes: Shape[]): string {
