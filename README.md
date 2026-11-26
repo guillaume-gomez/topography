@@ -69,6 +69,12 @@ https://sketchfab.com/3d-models/vr-gallery-1e087aa25dc742e680accb15249bd6be
 
 <img width="1281" height="712" alt="Capture d’écran 2026-09-13 à 22 34 57" src="https://github.com/user-attachments/assets/2cc34b36-4dce-4547-b7dd-950bbdc49724" />
 
+<img width="1278" height="753" alt="Capture d’écran 2026-11-26 à 09 30 53" src="https://github.com/user-attachments/assets/5f634a16-f187-4af7-b574-ba13ecc0d445" />
+
+<img width="1425" height="757" alt="Capture d’écran 2026-11-26 à 09 31 36" src="https://github.com/user-attachments/assets/cb094c1e-e842-439b-ad0e-31cd2509084b" />
+
+<img width="878" height="798" alt="Capture d’écran 2026-11-26 à 09 31 56" src="https://github.com/user-attachments/assets/1bee6fac-a539-47d3-a910-d663527e3ec8" />
+
 
 ### convert tif file
 
