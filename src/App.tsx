@@ -13,6 +13,7 @@ import useTopography from "./hooks/useTopography";
 import useGrid from "./hooks/useGrid";
 import ToggleSoundButton from "./components/ToggleSoundButton";
 import ToggleDayButton from "./components/ToggleDayButton";
+import Range from "./components/Range";
 import Card from "./components/Card";
 import ParallaxTilt from "./components/ParallaxTilt";
 
@@ -44,12 +45,13 @@ function App() {
   } = useContext(SceneContext);
 
   const [noiseRatio, setNoiseRatio] = useState<number>(1);
+  const [seed, setSeed] = useState<number>(64);
 
   const { grid, createGrid } = useGrid({
     //filepath: "volcano.json",
     typeOfFile: "noise",
-    widthForNoise: 128 * noiseRatio,
-    heightForNoise: 128
+    widthForNoise: seed * noiseRatio,
+    heightForNoise: seed
   });
 
   const { generate: generateTopographies, shapes: shapesTopographies } = useTopographies({
@@ -183,7 +185,17 @@ function App() {
                     </div>
                   </div>
                 </div>
-                <RatioInput onChange={(newValue: number) => setNoiseRatio(newValue)} value={noiseRatio} />
+                <div>
+                  <Range
+                    label="Seed"
+                    onChange={(newValue) => setSeed(newValue)}
+                    value={seed}
+                    min={16}
+                    max={256}
+                    step={8}
+                  />
+                  <RatioInput onChange={(newValue: number) => setNoiseRatio(newValue)} value={noiseRatio} />
+                </div>
                 <div className="flex flex-row gap-1 items-center justify-between">
                   <ColorBlobInput
                     value={colorFrom}
