@@ -26,6 +26,16 @@ function ParallaxTilt() {
     setRatio(width / 1800);
   }, [width])
 
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Enter") {
+        setSceneName("color-choice");
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [setSceneName]);
+
   // top
   const firstLayerProps = useSpring(
     {
@@ -259,7 +269,13 @@ function ParallaxTilt() {
       >
         <h1 className="text-4xl">Topography</h1>
         <p className="text-lg">by Guillaume Gomez</p>
-        <button className="btn btn-primary btn-lg" onClick={() => setSceneName("color-choice")} >Start to create</button>
+        <button
+          className="btn btn-primary btn-lg"
+          autoFocus
+          onClick={() => setSceneName("color-choice")}
+        >
+          Start to create
+        </button>
       </animated.div>
     </div>
   );
