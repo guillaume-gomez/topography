@@ -9,7 +9,8 @@ import "./ParallaxTilt.css"
 function ParallaxTilt() {
   const cardRef = useRef<HTMLDivElement>(null);
   const {
-    setSceneName
+    setSceneName,
+    isIntro,
   } = useContext(SceneContext);
 
   const firstLayerPropsRef = useSpringRef();
@@ -25,16 +26,6 @@ function ParallaxTilt() {
   useEffect(() => {
     setRatio(width / 1800);
   }, [width])
-
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Enter") {
-        setSceneName("color-choice");
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [setSceneName]);
 
   // top
   const firstLayerProps = useSpring(
@@ -271,8 +262,9 @@ function ParallaxTilt() {
         <p className="text-lg">by Guillaume Gomez</p>
         <button
           className="btn btn-primary btn-lg"
-          autoFocus
           onClick={() => setSceneName("color-choice")}
+          autoFocus
+          tabIndex={0}
         >
           Start to create
         </button>
