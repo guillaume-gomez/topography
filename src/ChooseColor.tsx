@@ -106,7 +106,8 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
     setTo(colorTo);
   }
 
-  function submit() {
+  function submit(e: any) {
+    e.preventDefault();
     onSubmit(from, to, layers);
     playSubmitSound();
   }
@@ -168,8 +169,13 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
         </div>
       </Card>
       <Card>
-        <div className="flex lg:flex-row flex-col items-center justify-between gap-5">
-          <div className="flex md:flex-row flex-col md:gap-10 gap-5 items-center justify-between">
+        <form
+          className="flex lg:flex-row flex-col items-center justify-between gap-5"
+          onSubmit={submit}
+        >
+          <div
+            className="flex md:flex-row flex-col md:gap-10 gap-5 items-center justify-between"
+          >
             <ColorInput
                 label={"Start Color"}
                 value={from}
@@ -205,11 +211,12 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
           <button
             className="btn btn-lg btn-primary"
             disabled={from === "" || to === ""}
-            onClick={submit}
+            autoFocus
+            type="submit"
           >
             Submit
           </button>
-        </div>
+        </form>
       </Card>
     </div>
   );
