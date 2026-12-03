@@ -3,6 +3,7 @@ import { TextureLoader } from "three";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import TextLabel from "./TextLabel";
 import MapScale from "./MapScale";
+import Slider3DHandler from "./Slider3DHandler";
 
 interface Props {
   position: [number, number, number];
@@ -38,6 +39,11 @@ function MarbleBase({position , size, text} : Props) {
 		  <MapScale
 		  	rotation={[-Math.PI / 2, 0, 0]}
 		  	position={[125 - size[0]/2, size[1]/2 + 1, size[2]/2 - 35]}
+		  />
+
+		  <Slider3DHandler
+		  	position={[-size[0]/2 + 175, -5, size[2]/2 + 2]}
+		  	//position={[0, 100, size[2]]}
 		  />
 		</group>
 	);
