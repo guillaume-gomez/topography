@@ -5,44 +5,42 @@ interface Slider3DProps {
   value: number;
   min: number;
   max: number;
+  position: [number, number, number];
+  onClick?: () => void;
 }
 
 const materialFrame = new MeshPhysicalMaterial({
   thickness:0.1,roughness:0.35, metalness: 0.6,reflectivity: 0.4, color: 0x060f14, emissive: 0x000000
 });
 
-function clamp()
-
-function Slider3D({ value, min, max } : Slider3DProps) {
+function Slider3D({ value, min, max, position, onClick } : Slider3DProps) {
 	const thickness = 3;
-  const width = 50;
-  const height = 10;
-  const sliderWidth = 5;
-
+  const width = 100;
+  const height = 20;
+  const sliderWidth = 10;
 
   const minBorder = -width / 2 + sliderWidth;
   const maxBorder =  width / 2 - sliderWidth;
 
+  const xClamp = MathUtils.clamp(value, min, max);
+
   const [animatedProps] = useSpring({
-    x: MathUtils.mapLinear(value, min, max, minBorder, maxBorder),
+    x: MathUtils.mapLinear(xClamp, min, max, minBorder, maxBorder),
     config: { duration: 200 }
   }, [value]);
 
-  
-  // 0% -> (-width/2 + sliderWidth)
-  // 100% -> (width/2 - sliderWidth)
- // console.log()
-  
-
 	return (
-    <group>
+    <group
+      position={position}
+      onClick={onClick}
+    >
       <animated.mesh
         position-x={animatedProps.x}
         position-y={height/2}
         position-z={0.5}
         //material={materialFrame}
       >
-        <meshStandardMaterial color="blue" />
+        <meshStandardMaterial color="red" />
         <boxGeometry args={[sliderWidth, height - thickness, 0.5]} />
       </animated.mesh>
       
