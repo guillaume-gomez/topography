@@ -43,7 +43,7 @@ function Slider3D({ value, min, max, position, onClick } : Slider3DProps) {
         <meshStandardMaterial color="red" />
         <boxGeometry args={[sliderWidth, height - thickness, 0.5]} />
       </animated.mesh>
-      
+
       {/* background */}
       <mesh
         position={[0, height/2, -1]}

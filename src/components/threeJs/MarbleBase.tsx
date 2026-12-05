@@ -2,6 +2,7 @@ import { useLoader } from '@react-three/fiber';
 import { TextureLoader } from "three";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import TextLabel from "./TextLabel";
+import Slider3DHandler from "./UI/Slider3DHandler";
 import MapScaleHandler from "./UI/MapScaleHandler";
 
 interface Props {
@@ -37,6 +38,11 @@ function MarbleBase({position , size, text} : Props) {
 		  />
 		  <MapScaleHandler
 		  	position={[125 - size[0]/2, size[1]/2 + 1, size[2]/2 - 35]}
+		  />
+
+		  <Slider3DHandler
+		  	position={[-size[0]/2 + 175, -5, size[2]/2 + 2]}
+		  	//position={[0, 100, size[2]]}
 		  />
 		</group>
 	);
