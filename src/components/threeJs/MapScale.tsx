@@ -8,6 +8,7 @@ interface MapScaleProps {
   backgroundColor?: string;
   position: [number, number, number];
   rotation: [number, number, number];
+  onClick: () => void;
 }
 
 const Width = 512;
@@ -17,7 +18,8 @@ const Height = 64;
 function MapScale({
   backgroundColor = "transparent",
   position = [0, 0, 0],
-  rotation = [0, 0, 0]
+  rotation = [0, 0, 0],
+  onClick
 }: MapScaleProps) {
 
   const {
@@ -56,7 +58,7 @@ function MapScale({
   }, [texture]);
 
   return (
-    <group position={position} rotation={rotation}>
+    <group position={position} rotation={rotation} onClick={onClick}>
       <mesh scale={0.35} material={material}>
         <planeGeometry args={[Width, Height]} />
       </mesh>
