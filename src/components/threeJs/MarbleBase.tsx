@@ -41,8 +41,8 @@ function MarbleBase({position , size, text} : Props) {
 		  />
 
 		  <Slider3DHandler
-		  	//position={[-size[0]/2 + 175, -5, size[2]/2 + 2]}
-		  	position={[0, 100, size[2]]}
+		  	position={[-size[0]/2 + 175, -5, size[2]/2 + 2]}
+		  	//position={[0, 100, size[2]]}
 		  />
 		</group>
 	);
