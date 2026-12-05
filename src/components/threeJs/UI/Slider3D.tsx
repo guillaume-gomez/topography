@@ -11,8 +11,6 @@ const materialFrame = new MeshPhysicalMaterial({
   thickness:0.1,roughness:0.35, metalness: 0.6,reflectivity: 0.4, color: 0x060f14, emissive: 0x000000
 });
 
-function clamp()
-
 function Slider3D({ value, min, max } : Slider3DProps) {
 	const thickness = 3;
   const width = 50;
@@ -28,12 +26,6 @@ function Slider3D({ value, min, max } : Slider3DProps) {
     config: { duration: 200 }
   }, [value]);
 
-  
-  // 0% -> (-width/2 + sliderWidth)
-  // 100% -> (width/2 - sliderWidth)
- // console.log()
-  
-
 	return (
     <group>
       <animated.mesh
@@ -45,7 +37,7 @@ function Slider3D({ value, min, max } : Slider3DProps) {
         <meshStandardMaterial color="blue" />
         <boxGeometry args={[sliderWidth, height - thickness, 0.5]} />
       </animated.mesh>
-      
+
       {/* background */}
       <mesh
         position={[0, height/2, -1]}

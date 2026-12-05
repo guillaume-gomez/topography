@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Slider3D from "./Slider3D";
-import { Html } from '@react-three/drei';
-
+import HtmlForm from "./HtmlForm";
 
 interface Slider3DHandlerProps {
   position: [number, number, number];
@@ -10,27 +9,17 @@ interface Slider3DHandlerProps {
 
 function Slider3DHandler({position} : Slider3DHandlerProps) {
   const [value, setValue] = useState<number>(10);
-  const [openDropdown, setOpenDropdown] = useState<boolean>(false);
+  const [opened, setOpened] = useState<boolean>(false);
 
   function changeSlider() {
-    setOpenDropdown(true)
+    setOpened(true)
   }
   return (
     <>
-      <Html
-        occlude
-        onOcclude={() =>setOpenDropdown(false)}
-        style={{
-          transition: 'all 0.5s',
-          opacity: !openDropdown ? 0 : 1,
-          transform: `scale(${!openDropdown ? 0.5 : 1})`
-        }}
-        scale={20}
-        rotation={[0, 0, 0]}
+      <HtmlForm
+        onClose={() => setOpened(false)}
+        opened={opened}
         position={[ position[0], position[1] + 32, position[2] ]}
-        transform
-        center
-        prepend
         >
         <input
           className={`input input-primary validator input-xs`}
@@ -48,9 +37,9 @@ function Slider3DHandler({position} : Slider3DHandlerProps) {
               setValue(possibleValue);
             }
           }
-          onBlur={() => setOpenDropdown(false)}
+          onBlur={() => setOpened(false)}
         />
-      </Html>
+      </HtmlForm>
       <Slider3D
         position={position}
         min={0}

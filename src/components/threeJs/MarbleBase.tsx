@@ -2,8 +2,8 @@ import { useLoader } from '@react-three/fiber';
 import { TextureLoader } from "three";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import TextLabel from "./TextLabel";
-import MapScale from "./MapScale";
-import Slider3DHandler from "./Slider3DHandler";
+import Slider3DHandler from "./UI/Slider3DHandler";
+import MapScaleHandler from "./UI/MapScaleHandler";
 
 interface Props {
   position: [number, number, number];
@@ -22,7 +22,7 @@ function MarbleBase({position , size, text} : Props) {
 
 	return (
 		<group position={position}>
-		  <mesh material={material}>
+		  <mesh material={material} castShadow receiveShadow>
 				<boxGeometry args={size} />	
 			</mesh>
 		  <TextLabel
@@ -36,14 +36,13 @@ function MarbleBase({position , size, text} : Props) {
 		    rotation={[-Math.PI / 2, 0, 0]}
 		    position={[size[0]/2 - 20, size[1]/2 + 1, size[2]/2 - 10]}
 		  />
-		  <MapScale
-		  	rotation={[-Math.PI / 2, 0, 0]}
+		  <MapScaleHandler
 		  	position={[125 - size[0]/2, size[1]/2 + 1, size[2]/2 - 35]}
 		  />
 
 		  <Slider3DHandler
-		  	position={[-size[0]/2 + 175, -5, size[2]/2 + 2]}
-		  	//position={[0, 100, size[2]]}
+		  	//position={[-size[0]/2 + 175, -5, size[2]/2 + 2]}
+		  	position={[0, 100, size[2]]}
 		  />
 		</group>
 	);
