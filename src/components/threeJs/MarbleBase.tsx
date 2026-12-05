@@ -1,7 +1,8 @@
-import { useLoader } from '@react-three/fiber';
+import { useLoader, useThree } from '@react-three/fiber';
 import { TextureLoader } from "three";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import TextLabel from "./TextLabel";
+import Print3DButton from "./Print3DButton";
 import MapScaleHandler from "./UI/MapScaleHandler";
 
 interface Props {
@@ -19,9 +20,21 @@ function MarbleBase({position , size, text} : Props) {
 
   const { material } = useDayNightMaterial({ normalMap, aoMap, map });
 
+  const controls = useThree((state) => state.controls)
+
+  const handleClick = () => {
+    // API de camera-controls
+    //controls?.setLookAt(5, 3, 5, 0, 0, 0, true) // true = transition animée
+  }
+
 	return (
 		<group position={position}>
-		  <mesh material={material} castShadow receiveShadow>
+		  <mesh
+		  	material={material}
+		  	castShadow
+		  	receiveShadow
+		  	/*onDoubleClick={handleClick}*/
+		  >
 				<boxGeometry args={size} />	
 			</mesh>
 		  <TextLabel
@@ -38,6 +51,10 @@ function MarbleBase({position , size, text} : Props) {
 		  <MapScaleHandler
 		  	position={[125 - size[0]/2, size[1]/2 + 1, size[2]/2 - 35]}
 		  />
+
+		  <Print3DButton
+	      position={[-size[0]/2 + 60, 0, size[2]/2]}
+			/>
 		</group>
 	);
 }
