@@ -40,7 +40,11 @@ function Slider3D({ value, min, max, position, onClick } : Slider3DProps) {
         position-z={0.5}
         //material={materialFrame}
       >
-        <meshStandardMaterial color="red" />
+        <meshStandardMaterial
+          color="#436e5a"
+          roughness={1}
+          metalness={0}
+        />
         <boxGeometry args={[sliderWidth, height - thickness, 0.5]} />
       </animated.mesh>
 
