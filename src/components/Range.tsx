@@ -14,7 +14,7 @@ function Range({label, onChange, value, min, max, step = 1, size = "range-xs", f
   return (
     <div className="form-control">
       <label>{label}</label>
-      <div className="flex flex-row gap-2">
+      <div className="flex flex-row gap-2 justify-items-center">
         <input
           step={step}
           min={min}
