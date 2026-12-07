@@ -4,13 +4,10 @@ import { useWindowSize } from 'usehooks-ts';
 import { useSpring, useSpringRef, animated, easings, useChain, to } from '@react-spring/web';
 import "./ParallaxTilt.css"
 
-// https://www.youtube.com/watch?v=x-7EAgNII50
-
 function ParallaxTilt() {
   const cardRef = useRef<HTMLDivElement>(null);
   const {
     setSceneName,
-    isIntro,
   } = useContext(SceneContext);
 
   const firstLayerPropsRef = useSpringRef();

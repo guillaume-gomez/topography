@@ -184,7 +184,7 @@ function ThreejsRenderer({
           minAzimuthAngle={-Math.PI}
           maxAzimuthAngle={Math.PI}
           minDistance={200}
-          maxDistance={800}
+          maxDistance={900}
         />
       </Canvas>
   );

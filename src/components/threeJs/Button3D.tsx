@@ -1,7 +1,6 @@
 import { useState, type ReactElement } from "react";
-import { useThree } from '@react-three/fiber';
 import { RoundedBox, Center } from '@react-three/drei';
-import { useSpring, animated, useSpringRef } from '@react-spring/three';
+import { useSpring, animated } from '@react-spring/three';
 
 export interface Button3DProps {
 	width: number;
@@ -25,7 +24,8 @@ function Button3D({
 	children
 }: Button3DProps) {
 	const [hovered, setHovered] = useState<boolean>(false);
-	const controls = useThree((state) => state.controls);
+	// useful when to move the camera
+	//const controls = useThree((state) => state.controls);
 
 	const springMaterial = useSpring({
     color: hovered ? "#222" : "#000",
@@ -55,8 +55,8 @@ function Button3D({
 			position-x={position[0]}
 			position-y={position[2]}
 			position-z={springRoundedBox.z}
-			onPointerOver={(e) => setHovered(true)}
-			onPointerOut={(e) => setHovered(false)}
+			onPointerOver={() => setHovered(true)}
+			onPointerOut={() => setHovered(false)}
 			onDoubleClick={onDoubleClick}
 			onClick={handleClick}
 			castShadow

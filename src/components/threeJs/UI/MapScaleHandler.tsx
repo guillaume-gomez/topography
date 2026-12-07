@@ -1,5 +1,4 @@
 import { useState, useContext } from "react";
-import { Html } from '@react-three/drei';
 import HtmlForm from "./HtmlForm";
 import MapScale from "../MapScale";
 import ColorBlobInput from "../../../components/ColorBlobInput";
