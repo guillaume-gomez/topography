@@ -131,7 +131,7 @@ function ParallaxTilt() {
 
   return (
     <div
-      className={`perspective-[${800 * ratio}px]`}
+      className="flex flex-col items-center"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
