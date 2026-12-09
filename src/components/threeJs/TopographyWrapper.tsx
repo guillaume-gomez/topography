@@ -82,7 +82,7 @@ function TopographyWrapper({
             z: (heightTerrain - (heightTerrain * ScaleShape))/2,
             y: OriginalPosition,
             scale: ScaleShape,
-            immediate: true, 
+            immediate: true,
           });
           await next({
             x: 0,

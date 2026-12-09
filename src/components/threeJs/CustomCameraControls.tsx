@@ -14,23 +14,6 @@ function CustomCameraControls() {
   const cameraControllerRef = useRef<CameraControls>(null);
   const getTopography = useTopographyShape();
 
-  useEffect(() => {
-    if (!cameraControllerRef.current) return;
-    //disable pan on mobile
-    cameraControllerRef.current.touches.two = CameraControlsImpl.ACTION.TOUCH_DOLLY;
-    cameraControllerRef.current.touches.three = CameraControlsImpl.ACTION.NONE;
-  }, []);
-
-  useEffect(() => {
-    recenterCamera();
-  }, [animationState]);
-
-  useEffect(() => {
-    if (!isLight) {
-      moveTopDown();
-    }
-  }, [isLight]);
-
   async function recenterCamera() {
     const topography = getTopography();
     if (!topography || !cameraControllerRef.current) return;
@@ -46,6 +29,28 @@ function CustomCameraControls() {
     if (!cameraControllerRef.current) return;
     await cameraControllerRef.current.setPosition(0, 400, 0, true);
   }
+
+  useEffect(() => {
+    if (!cameraControllerRef.current) return;
+    //disable pan on mobile
+    cameraControllerRef.current.touches.two = CameraControlsImpl.ACTION.TOUCH_DOLLY;
+    cameraControllerRef.current.touches.three = CameraControlsImpl.ACTION.NONE;
+  }, []);
+
+  // only recenter when animationState actually changes, not on mount
+  // (fitToBox snaps the polar angle to 90°, which would lower the initial camera)
+  const previousAnimationState = useRef(animationState);
+  useEffect(() => {
+    if (previousAnimationState.current === animationState) return;
+    previousAnimationState.current = animationState;
+    recenterCamera();
+  }, [animationState]);
+
+  useEffect(() => {
+    if (!isLight) {
+      moveTopDown();
+    }
+  }, [isLight]);
 
   return (
     <CameraControls
