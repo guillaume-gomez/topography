@@ -2,33 +2,15 @@ import { useRef, useEffect, useContext } from "react";
 import { CameraControls } from "@react-three/drei";
 import CameraControlsImpl from "camera-controls";
 import { RendererContext } from "../../context/RendererContextWrapper";
-import { useTopographyShape } from "../../hooks/useObjectByName";
-
-const CAMERA_PADDING = 1;
+import { useCameraActions } from "../../hooks/useCameraActions";
 
 function CustomCameraControls() {
+  const { moveTopDown } = useCameraActions()
   const {
-    animationState,
     isLight
   } = useContext(RendererContext);
   const cameraControllerRef = useRef<CameraControls>(null);
-  const getTopography = useTopographyShape();
 
-  async function recenterCamera() {
-    const topography = getTopography();
-    if (!topography || !cameraControllerRef.current) return;
-    await cameraControllerRef.current.fitToBox(topography, true, {
-      paddingLeft: CAMERA_PADDING,
-      paddingRight: CAMERA_PADDING,
-      paddingBottom: CAMERA_PADDING,
-      paddingTop: CAMERA_PADDING,
-    });
-  }
-
-  async function moveTopDown() {
-    if (!cameraControllerRef.current) return;
-    await cameraControllerRef.current.setPosition(0, 400, 0, true);
-  }
 
   useEffect(() => {
     if (!cameraControllerRef.current) return;
@@ -37,20 +19,11 @@ function CustomCameraControls() {
     cameraControllerRef.current.touches.three = CameraControlsImpl.ACTION.NONE;
   }, []);
 
-  // only recenter when animationState actually changes, not on mount
-  // (fitToBox snaps the polar angle to 90°, which would lower the initial camera)
-  const previousAnimationState = useRef(animationState);
-  useEffect(() => {
-    if (previousAnimationState.current === animationState) return;
-    previousAnimationState.current = animationState;
-    recenterCamera();
-  }, [animationState]);
-
   useEffect(() => {
     if (!isLight) {
       moveTopDown();
     }
-  }, [isLight]);
+  }, [isLight, moveTopDown]);
 
   return (
     <CameraControls
