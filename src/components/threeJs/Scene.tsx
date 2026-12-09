@@ -1,5 +1,4 @@
-import { Suspense, type Ref, useMemo } from 'react';
-import { type Mesh } from "three";
+import { Suspense, useMemo } from 'react';
 import { maxBy } from "lodash";
 
 import FallBackLoader from "./FallBackLoader";
@@ -7,7 +6,7 @@ import TopographyWrapper from "./TopographyWrapper";
 //import Frame from "./Frame";
 import MarbleBase from "./MarbleBase";
 import { Globals } from '@react-spring/three';
-
+import { TOPOGRAPHY_SHAPE } from "../../hooks/useObjectByName";
 import { type Shape } from "../../hooks/useTopography";
 
 // https://github.com/pmndrs/react-spring/issues/1586
@@ -20,7 +19,6 @@ interface SceneProps {
   shapes: Shape[];
   widthTerrain: number;
   heightTerrain: number;
-  meshRef: Ref<Mesh>;
   optimized: boolean;
   marbleText: string;
 }
@@ -29,7 +27,6 @@ const FrameHeight = 30;
 
 function Scene({ 
   shapes,
-  meshRef,
   widthTerrain,
   heightTerrain,
   optimized,
@@ -44,7 +41,7 @@ function Scene({
      <group
         position={[-widthTerrain/2, FrameHeight, heightTerrain/2]}
         rotation={[-Math.PI / 2, 0, 0]}
-        ref={meshRef}
+        name={TOPOGRAPHY_SHAPE}
       >
         {
           shapes.map((shape) => {
