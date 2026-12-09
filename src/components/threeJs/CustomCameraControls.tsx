@@ -2,7 +2,7 @@ import { useRef, useEffect, useContext } from "react";
 import { CameraControls } from "@react-three/drei";
 import CameraControlsImpl from "camera-controls";
 import { RendererContext } from "../../context/RendererContextWrapper";
-import { useCameraActions } from "../../hooks/useCameraActions";
+import useCameraActions from "../../hooks/useCameraActions";
 
 function CustomCameraControls() {
   const { moveTopDown } = useCameraActions()

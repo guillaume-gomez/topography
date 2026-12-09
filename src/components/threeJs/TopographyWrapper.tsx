@@ -8,7 +8,7 @@ import { RendererContext } from "../../context/RendererContextWrapper";
 import { SoundsContext } from "../../context/SoundsContextWrapper";
 
 import { type Shape } from "../../hooks/useTopography";
-import { useCameraActions } from '../../hooks/useCameraActions';
+import useCameraActions from '../../hooks/useCameraActions';
 
 interface TopographyWrapperProps {
   shape: Shape;
