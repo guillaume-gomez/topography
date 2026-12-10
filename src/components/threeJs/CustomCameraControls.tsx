@@ -4,6 +4,7 @@ import CameraControlsImpl from "camera-controls";
 import { RendererContext } from "../../context/RendererContextWrapper";
 import useCameraActions from "../../hooks/useCameraActions";
 
+// this wrapper is here to use UseCameraActions (which use useThree in it)
 function CustomCameraControls() {
   const { moveTopDown } = useCameraActions()
   const {
