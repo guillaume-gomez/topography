@@ -23,9 +23,13 @@ function HtmlForm({ position, opened, children, onClose } : HtmlFormProps) {
         position={position}
         transform
         center
-        prepend
         >
-        {children}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+          >
+            {children}
+          </div>
       </Html>
   );
 }
