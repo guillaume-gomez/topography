@@ -8,6 +8,7 @@ import MarbleBase from "./MarbleBase";
 import { Globals } from '@react-spring/three';
 import { TOPOGRAPHY_SHAPE } from "../../hooks/useObjectByName";
 import { type Shape } from "../../hooks/useTopography";
+import useCameraActions from "../../hooks/useCameraActions";
 
 // https://github.com/pmndrs/react-spring/issues/1586
 Globals.assign({
@@ -32,6 +33,7 @@ function Scene({
   optimized,
   marbleText
 } : SceneProps) {
+  const { recenterCamera } = useCameraActions();
   const maxElevation = useMemo(() => {
     return maxBy(shapes, "elevation")!.elevation;
   }, [shapes]);
@@ -42,6 +44,7 @@ function Scene({
         position={[-widthTerrain/2, FrameHeight, heightTerrain/2]}
         rotation={[-Math.PI / 2, 0, 0]}
         name={TOPOGRAPHY_SHAPE}
+        onDoubleClick={() => recenterCamera()}
       >
         {
           shapes.map((shape) => {
