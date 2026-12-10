@@ -1,4 +1,4 @@
-import { useMemo, useContext, useEffect } from "react";
+import { useMemo, useContext, useEffect, ForwardRef } from "react";
 import { CanvasTexture, SRGBColorSpace, MeshLambertMaterial } from "three";
 import { lerpColors, rgbToHex } from "../../colorUtils";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
@@ -9,6 +9,7 @@ interface MapScaleProps {
   position: [number, number, number];
   rotation: [number, number, number];
   onClick: () => void;
+  ref: ForwardRef;
 }
 
 const Width = 512;
@@ -19,7 +20,8 @@ function MapScale({
   backgroundColor = "transparent",
   position = [0, 0, 0],
   rotation = [0, 0, 0],
-  onClick
+  onClick,
+  ref
 }: MapScaleProps) {
 
   const {
@@ -58,7 +60,7 @@ function MapScale({
   }, [texture]);
 
   return (
-    <group position={position} rotation={rotation} onClick={onClick}>
+    <group ref={ref} position={position} rotation={rotation} onClick={onClick}>
       <mesh scale={0.35} material={material}>
         <planeGeometry args={[Width, Height]} />
       </mesh>
