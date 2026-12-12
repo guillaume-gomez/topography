@@ -1,5 +1,5 @@
-import { useMemo, useContext, useEffect, ForwardRef } from "react";
-import { CanvasTexture, SRGBColorSpace, MeshLambertMaterial } from "three";
+import { useMemo, useContext, useEffect, type Ref } from "react";
+import { CanvasTexture, SRGBColorSpace, MeshLambertMaterial, Group } from "three";
 import { lerpColors, rgbToHex } from "../../colorUtils";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import { SettingsContext } from "../../context/SettingsContextWrapper";
@@ -9,7 +9,7 @@ interface MapScaleProps {
   position: [number, number, number];
   rotation: [number, number, number];
   onClick: () => void;
-  ref: ForwardRef;
+  ref: Ref<Group>;
 }
 
 const Width = 512;

@@ -22,6 +22,9 @@ function useCameraActions() {
   }, [controls, getTopography]);
 
   async function centerToObject(object: Object3D) {
+    if(!controls) {
+      return;
+    }
     await controls.fitToBox(object, true, {
       paddingLeft: CAMERA_PADDING,
       paddingRight: CAMERA_PADDING,
@@ -31,7 +34,9 @@ function useCameraActions() {
   }
 
   const moveTopDown = useCallback(async () => {
-    if (!controls) return;
+    if (!controls) {
+      return;
+    }
     await controls.setPosition(0, 400, 0, true);
   }, [controls]);
 

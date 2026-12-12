@@ -1,6 +1,7 @@
 import { useState, useContext, useRef } from "react";
 import HtmlForm from "./HtmlForm";
 import MapScale from "../MapScale";
+import { Group } from "three";
 import ColorBlobInput from "../../../components/ColorBlobInput";
 import Card from "../../../components/Card";
 import { SettingsContext } from "../../../context/SettingsContextWrapper";
@@ -19,7 +20,7 @@ function MapScaleHandler({ position } : MapScaleHandlerProps) {
     colorTo,
   } = useContext(SettingsContext);
   const { centerToObject, recenterCamera } = useCameraActions();
-  const ref = useRef(null);
+  const ref = useRef<Group>(null);
 
   return (
      <>
@@ -55,7 +56,7 @@ function MapScaleHandler({ position } : MapScaleHandlerProps) {
           position={position}
           onClick={() => {
             setOpened(true);
-            centerToObject(ref.current);
+            centerToObject(ref.current!);
           }}
         />
     </>
