@@ -21,7 +21,7 @@ function ParallaxTilt() {
   const { width } = useWindowSize();
 
   useEffect(() => {
-    setRatio(width / 1800);
+    setRatio(width / 1000);
   }, [width])
 
   // top
