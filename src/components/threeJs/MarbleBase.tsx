@@ -12,9 +12,9 @@ interface Props {
 
 function MarbleBase({position , size, text} : Props) {
 	const [normalMap, aoMap, map] = useLoader(TextureLoader, [
-    `textures/stringy-marble-unity/stringy_marble_Normal-ogl.png`,
-    `textures/stringy-marble-unity/stringy_marble_ao.png`,
-    `textures/stringy-marble-unity/stringy_marble_albedo.png`,
+    `textures/stringy-marble-unity/stringy_marble_Normal-ogl.webp`,
+    `textures/stringy-marble-unity/stringy_marble_ao.webp`,
+    `textures/stringy-marble-unity/stringy_marble_albedo.webp`,
   ]);
 
   const { material } = useDayNightMaterial({ normalMap, aoMap, map });
