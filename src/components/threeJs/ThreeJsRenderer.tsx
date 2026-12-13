@@ -19,6 +19,8 @@ interface ThreeJsRendererProps {
   marbleText: string;
 }
 
+const MAX_DPR = 1.5;
+
 function ThreejsRenderer({
   shapes,
   widthTerrain,
@@ -29,13 +31,13 @@ function ThreejsRenderer({
     isLight,
     enableBloom
   } = useContext(RendererContext);
-  const [dpr, setDpr] = useState<number>(() => window.devicePixelRatio);
+  const [dpr, setDpr] = useState<number>(() => Math.min(window.devicePixelRatio, MAX_DPR));
   const [optimized, setOptimized] = useState<boolean>(false);
 
   return (
       <Canvas
         camera={{ position: [0, 300, 450], fov: 75, near: 10, far: 3000 }}
-        dpr={Math.min(dpr, window.devicePixelRatio)}
+        dpr={Math.min(window.devicePixelRatio, 1.5)}
         shadows
         className="rounded-xl hover:cursor-grabbing w-full h-full"
         id="three-js-renderer"
@@ -66,7 +68,7 @@ function ThreejsRenderer({
               setOptimized(true);
             }}
             onIncline={() => {
-              setDpr((currentDpr) => Math.min(window.devicePixelRatio, currentDpr * 1.2));
+              setDpr((currentDpr) => Math.min(window.devicePixelRatio, MAX_DPR, currentDpr * 1.2));
               setOptimized(false);
             }}
         >
