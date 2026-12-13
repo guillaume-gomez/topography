@@ -37,7 +37,7 @@ function ThreejsRenderer({
   return (
       <Canvas
         camera={{ position: [0, 300, 450], fov: 75, near: 10, far: 3000 }}
-        dpr={Math.min(window.devicePixelRatio, 1.5)}
+        dpr={Math.min(window.devicePixelRatio, dpr)}
         shadows
         className="rounded-xl hover:cursor-grabbing w-full h-full"
         id="three-js-renderer"
