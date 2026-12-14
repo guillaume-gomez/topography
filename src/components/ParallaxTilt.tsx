@@ -4,6 +4,7 @@ import { useWindowSize } from 'usehooks-ts';
 import { useSpring, useSpringRef, animated, easings, useChain, to } from '@react-spring/web';
 import "./ParallaxTilt.css"
 
+
 function ParallaxTilt() {
   const cardRef = useRef<HTMLDivElement>(null);
   const {
@@ -21,7 +22,8 @@ function ParallaxTilt() {
   const { width } = useWindowSize();
 
   useEffect(() => {
-    setRatio(width / 1000);
+    const regressiveCoefficiant = (0.80 * width + 728);
+    setRatio(width / regressiveCoefficiant);
   }, [width])
 
   // top
