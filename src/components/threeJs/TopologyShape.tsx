@@ -28,8 +28,8 @@ function TopologyShape({ points, color, position, scale = new SpringValue(1), th
     bevelThickness: thickness * 0.5,
     bevelSize: thickness * 0.5,
     bevelOffset: 0,
-    bevelSegments: 10
-	}), []);
+    bevelSegments: 3
+	}), [thickness]);
 
 
   return (
