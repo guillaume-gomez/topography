@@ -1,7 +1,7 @@
 import { useContext, useState, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { GizmoHelper, GizmoViewport, Stage, Stats, PerformanceMonitor } from '@react-three/drei';
-import { EffectComposer, Bloom, ToneMapping, TiltShift } from '@react-three/postprocessing';
+import { EffectComposer, Bloom, ToneMapping, TiltShift, N8AO } from '@react-three/postprocessing';
 import { BlendFunction, ToneMappingMode } from 'postprocessing';
 import Scene from "./Scene";
 import SceneBackground from "./SceneBackground";
@@ -38,7 +38,7 @@ function ThreejsRenderer({
       <Canvas
         camera={{ position: [0, 300, 450], fov: 75, near: 10, far: 3000 }}
         dpr={Math.min(window.devicePixelRatio, dpr)}
-        shadows
+        shadows="soft"
         className="rounded-xl hover:cursor-grabbing w-full h-full"
         id="three-js-renderer"
       >
@@ -47,7 +47,6 @@ function ThreejsRenderer({
         <Suspense fallback={null}>
           <GalleryRoom />
         </Suspense>
-        <ambientLight intensity={1.5} />
         <directionalLight
           position={[100, 300, 150]}
           intensity={3}
@@ -75,7 +74,7 @@ function ThreejsRenderer({
           <Stage
             adjustCamera={false}
             center={{ disable: true }}
-            intensity={1}
+            intensity={0}
             environment={{ preset: "warehouse", background: false, ground: false }}
             shadows={{
               position: [0, -200, 0],
@@ -110,6 +109,13 @@ function ThreejsRenderer({
             <TiltShift offset={0.30} focusArea={0.50} feather={0.5} blendFunction={BlendFunction.NORMAL} /> :
             <></>
           }
+          <N8AO
+            aoRadius={6}
+            distanceFalloff={1}
+            intensity={2.5}
+            quality={optimized ? 'performance' : 'medium'}
+            halfRes={optimized}
+          />
           <ToneMapping  mode={ToneMappingMode.UNCHARTED2} />
           { enableBloom ?
             <Bloom mipmapBlur={!optimized} luminanceThreshold={4} intensity={0.6} levels={10} /> :
