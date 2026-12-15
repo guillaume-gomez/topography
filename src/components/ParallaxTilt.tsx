@@ -4,13 +4,11 @@ import { useWindowSize } from 'usehooks-ts';
 import { useSpring, useSpringRef, animated, easings, useChain, to } from '@react-spring/web';
 import "./ParallaxTilt.css"
 
-// https://www.youtube.com/watch?v=x-7EAgNII50
 
 function ParallaxTilt() {
   const cardRef = useRef<HTMLDivElement>(null);
   const {
     setSceneName,
-    isIntro,
   } = useContext(SceneContext);
 
   const firstLayerPropsRef = useSpringRef();
@@ -24,7 +22,8 @@ function ParallaxTilt() {
   const { width } = useWindowSize();
 
   useEffect(() => {
-    setRatio(width / 1800);
+    const regressiveCoefficiant = (0.80 * width + 728);
+    setRatio(width / regressiveCoefficiant);
   }, [width])
 
   // top
@@ -134,7 +133,7 @@ function ParallaxTilt() {
 
   return (
     <div
-      className={`perspective-[${800 * ratio}px]`}
+      className="flex flex-col items-center"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >

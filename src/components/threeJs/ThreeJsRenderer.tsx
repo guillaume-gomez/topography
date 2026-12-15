@@ -1,19 +1,16 @@
-import { useRef, useContext, useState, useEffect, Suspense } from 'react';
+import { useContext, useState, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { type Mesh } from "three";
-import { GizmoHelper, GizmoViewport, Stage, Stats, CameraControls, PerformanceMonitor } from '@react-three/drei';
-import { EffectComposer, Bloom, ToneMapping, TiltShift } from '@react-three/postprocessing';
-import CameraControlsImpl from 'camera-controls';
+import { GizmoHelper, GizmoViewport, Stage, Stats, PerformanceMonitor } from '@react-three/drei';
+import { EffectComposer, Bloom, ToneMapping, TiltShift, N8AO } from '@react-three/postprocessing';
 import { BlendFunction, ToneMappingMode } from 'postprocessing';
 import Scene from "./Scene";
 import SceneBackground from "./SceneBackground";
 import GalleryRoom from "./GalleryRoom";
 import { type Shape } from "../../hooks/useTopography";
 import { RendererContext } from "../../context/RendererContextWrapper";
+import CustomCameraControls from "./CustomCameraControls";
 
 const { MODE } = import.meta.env;
-
-const CAMERA_PADDING = 1;
 
 interface ThreeJsRendererProps {
   shapes: Shape[];
@@ -22,6 +19,8 @@ interface ThreeJsRendererProps {
   marbleText: string;
 }
 
+const MAX_DPR = 1.5;
+
 function ThreejsRenderer({
   shapes,
   widthTerrain,
@@ -29,74 +28,17 @@ function ThreejsRenderer({
   marbleText
 } : ThreeJsRendererProps ): React.ReactElement {
   const {
-    animationState,
     isLight,
     enableBloom
   } = useContext(RendererContext);
-  const cameraControllerRef = useRef<CameraControls>(null);
-  const meshRef = useRef<Mesh|null>(null);
-  const [dpr, setDpr] = useState<number>(() => window.devicePixelRatio);
+  const [dpr, setDpr] = useState<number>(() => Math.min(window.devicePixelRatio, MAX_DPR));
   const [optimized, setOptimized] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (!cameraControllerRef.current) return;
-    //disable pan on mobile
-    cameraControllerRef.current.touches.two = CameraControlsImpl.ACTION.TOUCH_DOLLY; // garde le zoom, retire le pan
-    cameraControllerRef.current.touches.three = CameraControlsImpl.ACTION.NONE; // désactive complètement
-  }, [cameraControllerRef.current]);
-
-  useEffect(() => {
-    if(animationState === "started") {
-      onAnimationStart();
-    }
-    if(animationState === "ended") {
-      onAnimationEnd();
-    }
-  },[animationState]);
-
-  useEffect(() => {
-    if(!isLight) {
-      moveTopDown();
-    }
-  }, [isLight]);
-
-  async function recenterCamera() {
-    if(!meshRef.current || !cameraControllerRef.current) {
-      return;
-    }
-    await cameraControllerRef.current.fitToBox(meshRef.current, true,
-      { 
-        paddingLeft: CAMERA_PADDING,
-        paddingRight: CAMERA_PADDING, 
-        paddingBottom: CAMERA_PADDING,
-        paddingTop: CAMERA_PADDING
-      }
-    );
-
-  }
-
-  async function moveTopDown() {
-    if(!meshRef.current || !cameraControllerRef.current) {
-      return;
-    }
-    await cameraControllerRef.current.setPosition(0, 400, 0, true);
-
-    //recenterCamera();
-  }
-
-  async function onAnimationEnd() {
-     recenterCamera();
-  }
-
-  function onAnimationStart() {
-    recenterCamera();
-  }
 
   return (
       <Canvas
         camera={{ position: [0, 300, 450], fov: 75, near: 10, far: 3000 }}
-        dpr={Math.min(dpr, window.devicePixelRatio)}
-        shadows
+        dpr={Math.min(window.devicePixelRatio, dpr)}
+        shadows="soft"
         className="rounded-xl hover:cursor-grabbing w-full h-full"
         id="three-js-renderer"
       >
@@ -105,7 +47,6 @@ function ThreejsRenderer({
         <Suspense fallback={null}>
           <GalleryRoom />
         </Suspense>
-        <ambientLight intensity={1.5} />
         <directionalLight
           position={[100, 300, 150]}
           intensity={3}
@@ -126,14 +67,14 @@ function ThreejsRenderer({
               setOptimized(true);
             }}
             onIncline={() => {
-              setDpr((currentDpr) => Math.min(window.devicePixelRatio, currentDpr * 1.2));
+              setDpr((currentDpr) => Math.min(window.devicePixelRatio, MAX_DPR, currentDpr * 1.2));
               setOptimized(false);
             }}
         >
           <Stage
             adjustCamera={false}
             center={{ disable: true }}
-            intensity={1}
+            intensity={0}
             environment={{ preset: "warehouse", background: false, ground: false }}
             shadows={{
               position: [0, -200, 0],
@@ -152,7 +93,6 @@ function ThreejsRenderer({
               shapes={shapes}
               widthTerrain={widthTerrain}
               heightTerrain={heightTerrain}
-              meshRef={meshRef}
               optimized={optimized}
               marbleText={marbleText}
             />
@@ -169,23 +109,20 @@ function ThreejsRenderer({
             <TiltShift offset={0.30} focusArea={0.50} feather={0.5} blendFunction={BlendFunction.NORMAL} /> :
             <></>
           }
+          <N8AO
+            aoRadius={6}
+            distanceFalloff={1}
+            intensity={2.5}
+            quality={optimized ? 'performance' : 'medium'}
+            halfRes={optimized}
+          />
           <ToneMapping  mode={ToneMappingMode.UNCHARTED2} />
           { enableBloom ?
             <Bloom mipmapBlur={!optimized} luminanceThreshold={4} intensity={0.6} levels={10} /> :
             <></>
           }
         </EffectComposer>
-        <CameraControls
-          ref={cameraControllerRef}
-          makeDefault
-          smoothTime={1.0}
-          minPolarAngle={0}
-          maxPolarAngle={Math.PI / 2.5}
-          minAzimuthAngle={-Math.PI}
-          maxAzimuthAngle={Math.PI}
-          minDistance={200}
-          maxDistance={800}
-        />
+        <CustomCameraControls/>
       </Canvas>
   );
 }

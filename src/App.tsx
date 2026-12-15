@@ -130,7 +130,7 @@ function App() {
       <div className="w-full h-screen md:p-5 p-2 flex flex-col">
         {
           transitionIntroProps(style => (
-            <animated.div className="w-full h-full p-5 items-center justify-center" style={style as AnimationProps}>
+            <animated.div className="w-full h-full p-5 flex flex-col items-center justify-center overflow-hidden" style={style as AnimationProps}>
               <ParallaxTilt/>
             </animated.div>
           ))
