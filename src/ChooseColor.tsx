@@ -195,6 +195,7 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
              <button
               className="btn btn-soft btn-secondary"
               onClick={randomColors}
+              type="button"
             >
               Random colors
             </button>
