@@ -33,20 +33,25 @@ function useExportShapes({ width, height }: UseExportShapesParams) {
       return;
     }
 
+    const size = width > height ? 'A4 landscape' : 'A4';
+    /* never taller than the printable in portrait height (297mm - 2 x 1cm)
+                                       in landscape height(210mm - 2 * 1cm)
+    */
+    const maxHeight = width > height ? '190mm' : '277mm';
+
     fen.document.open();
     fen.document.write(`<!doctype html>
       <html>
         <head>
           <title>Topologie</title>
           <style>
-            @page { size: A4; margin: 1cm; }
+            @page { size: ${size}; margin: 1cm; }
             html, body { margin: 0; }
             svg {
               display: block;
               width: 100%;
               height: auto;
-              /* never taller than the printable height (297mm - 2 x 1cm) */
-              max-height: 277mm;
+              max-height: ${maxHeight};
               break-after: page;
             }
             svg:last-child { break-after: auto; }

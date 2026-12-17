@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import { useTrail } from '@react-spring/web';
 import ColorInput from "./components/ColorInput";
-import NumberInput from "./components/NumberInput";
+import Range from "./components/Range";
 import SwitchButton from "./components/SwitchButton";
 import ColorCard from "./components/colorCard/ColorCard";
 import ColorCardButton from "./components/colorCard/ColorCardButton";
@@ -37,6 +37,18 @@ const COLORS = [
   "#DE541E",
   "#FF9FE5",
   "#FF858D",
+  "#2A9D8F",
+  "#264653",
+  "#355070",
+  "#8AC6D0",
+  "#2E294E",
+  "#9381FF",
+  "#D4C1EC",
+  "#6D597A",
+  "#A23B72",
+  "#E0AFA0",
+  "#C2A878",
+  "#4A5859",
 ];
 
 function ChooseColor({ onSubmit } : ChooseColorProps) {
@@ -94,7 +106,8 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
     setTo(colorTo);
   }
 
-  function submit() {
+  function submit(e: any) {
+    e.preventDefault();
     onSubmit(from, to, layers);
     playSubmitSound();
   }
@@ -156,8 +169,13 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
         </div>
       </Card>
       <Card>
-        <div className="flex lg:flex-row flex-col items-center justify-between gap-5">
-          <div className="flex md:flex-row flex-col md:gap-10 gap-5 items-center justify-between">
+        <form
+          className="flex lg:flex-row flex-col items-center justify-between gap-5"
+          onSubmit={submit}
+        >
+          <div
+            className="flex md:flex-row flex-col md:gap-10 gap-5 items-center justify-between"
+          >
             <ColorInput
                 label={"Start Color"}
                 value={from}
@@ -177,27 +195,28 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
              <button
               className="btn btn-soft btn-secondary"
               onClick={randomColors}
+              type="button"
             >
               Random colors
             </button>
           </div>
-
-          <NumberInput
-              label="Layers"
-              onChange={(newValue) => setLayers(newValue)}
-              value={layers}
-              min={5}
-              max={15}
-              size={"input-md"}
-            />
+          <Range
+            label="Layers"
+            size="range-md"
+            onChange={(newValue) => setLayers(newValue)}
+            value={layers}
+            min={5}
+            max={20}
+          />
           <button
             className="btn btn-lg btn-primary"
             disabled={from === "" || to === ""}
-            onClick={submit}
+            autoFocus
+            type="submit"
           >
             Submit
           </button>
-        </div>
+        </form>
       </Card>
     </div>
   );
