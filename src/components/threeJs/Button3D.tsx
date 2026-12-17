@@ -53,7 +53,7 @@ function Button3D({
 			radius={Math.min(height, depth) * 0.15}
 			smoothness={4}
 			position-x={position[0]}
-			position-y={position[2]}
+			position-y={position[1]}
 			position-z={springRoundedBox.z}
 			onPointerOver={() => setHovered(true)}
 			onPointerOut={() => setHovered(false)}
