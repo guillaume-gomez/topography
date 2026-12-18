@@ -1,4 +1,4 @@
-import { useLoader, useThree } from '@react-three/fiber';
+import { useLoader } from '@react-three/fiber';
 import { TextureLoader } from "three";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import TextLabel from "./TextLabel";
@@ -19,13 +19,6 @@ function MarbleBase({position , size, text} : Props) {
   ]);
 
   const { material } = useDayNightMaterial({ normalMap, aoMap, map });
-
-  const controls = useThree((state) => state.controls)
-
-  const handleClick = () => {
-    // API de camera-controls
-    //controls?.setLookAt(5, 3, 5, 0, 0, 0, true) // true = transition animée
-  }
 
 	return (
 		<group position={position}>

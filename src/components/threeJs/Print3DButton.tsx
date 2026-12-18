@@ -1,5 +1,4 @@
 import Button3D from "./Button3D";
-import { useLoader, useThree } from '@react-three/fiber';
 import { Svg } from '@react-three/drei';
 
 interface Print3DButtonProps {
