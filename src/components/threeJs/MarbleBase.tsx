@@ -2,7 +2,7 @@ import { useLoader, useThree } from '@react-three/fiber';
 import { TextureLoader } from "three";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import TextLabel from "./TextLabel";
-import Print3DButton from "./Print3DButton";
+import Print3DButton from "./UI/Print3DButton";
 import MapScaleHandler from "./UI/MapScaleHandler";
 
 interface Props {
