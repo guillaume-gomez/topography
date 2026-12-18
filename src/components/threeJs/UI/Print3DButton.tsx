@@ -1,6 +1,7 @@
 import Button3D from "./Button3D";
 import { useLoader, useThree } from '@react-three/fiber';
 import { Svg } from '@react-three/drei';
+import useExportShapes from "../../../hooks/useExportShapes";
 
 interface Print3DButtonProps {
   position: [number, number, number];
@@ -9,9 +10,10 @@ interface Print3DButtonProps {
 
 function Print3DButton({ position } : Print3DButtonProps) {
   const depth = 10;
+  //const print = useExportShapes({width: 500, height: 500});
 
-  function print() {
-    // call print action
+  function onClick() {
+    //print(shapes);
   }
 
   return (
@@ -20,7 +22,7 @@ function Print3DButton({ position } : Print3DButtonProps) {
       height={20}
       depth={depth}
       position={position}
-      onDoubleClick={print}
+      onClick={onClick}
     >
       <Svg 
         src={"./icons/printer.svg"}
