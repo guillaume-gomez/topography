@@ -1,16 +1,22 @@
 import Button3D from "./Button3D";
 import { Svg } from '@react-three/drei';
+import useExportShapes from "../../../hooks/useExportShapes";
 
 interface Print3DButtonProps {
   position: [number, number, number];
+  widthTerrain: number;
+  heightTerrain: number;
+  shapes: Shape[]
 }
 
 
-function Print3DButton({ position } : Print3DButtonProps) {
+function Print3DButton({ position, shapes, widthTerrain, heightTerrain } : Print3DButtonProps) {
+  const printShapes = useExportShapes({ width: widthTerrain, height: heightTerrain });
   const depth = 10;
 
+
   function print() {
-    // call print action
+    printShapes(shapes)
   }
 
   return (
