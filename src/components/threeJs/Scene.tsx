@@ -8,8 +8,9 @@ import MarbleBase from "./MarbleBase";
 import { Globals } from '@react-spring/three';
 import { TOPOGRAPHY_SHAPE } from "../../hooks/useObjectByName";
 import { type Shape } from "../../hooks/useTopography";
-import Print3DButton from "./UI/Print3DButton";
 import useCameraActions from "../../hooks/useCameraActions";
+import Print3DButton from "./UI/Print3DButton";
+import Slider3DHandler from "./UI/Slider3DHandler";
 
 // https://github.com/pmndrs/react-spring/issues/1586
 Globals.assign({
@@ -76,6 +77,9 @@ function Scene({
           shapes={shapes}
           widthTerrain={widthTerrain}
           heightTerrain={heightTerrain}
+        />
+        <Slider3DHandler
+          position={[-widthMarble/2 + 165, -8, (heightMarble)/2 + 2]}
         />
       </MarbleBase>
       {/*<Frame width={widthTerrain} height={heightTerrain} depth={BaseHeight} position={[0, 0, (heightTerrain)/2]}/>*/}
