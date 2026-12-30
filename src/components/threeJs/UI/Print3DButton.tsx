@@ -24,7 +24,7 @@ function Print3DButton({ position, shapes, widthTerrain, heightTerrain } : Print
       height={20}
       depth={depth}
       position={position}
-      onClick={onClick}
+      onClick={print}
     >
       <Svg 
         src={"./icons/printer.svg"}
