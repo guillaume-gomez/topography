@@ -2,7 +2,6 @@ import { useLoader } from '@react-three/fiber';
 import { TextureLoader } from "three";
 import useDayNightMaterial from "../../hooks/useDayNightMaterial";
 import TextLabel from "./TextLabel";
-import Print3DButton from "./Print3DButton";
 import MapScaleHandler from "./UI/MapScaleHandler";
 
 interface Props {
@@ -11,7 +10,7 @@ interface Props {
   text: string;
 }
 
-function MarbleBase({position , size, text} : Props) {
+function MarbleBase({position , size, text, children} : Props) {
 	const [normalMap, aoMap, map] = useLoader(TextureLoader, [
     `textures/stringy-marble-unity/stringy_marble_Normal-ogl.webp`,
     `textures/stringy-marble-unity/stringy_marble_ao.webp`,
@@ -44,10 +43,7 @@ function MarbleBase({position , size, text} : Props) {
 		  <MapScaleHandler
 		  	position={[125 - size[0]/2, size[1]/2 + 1, size[2]/2 - 35]}
 		  />
-
-		  <Print3DButton
-	      position={[-size[0]/2 + 60, 0, size[2]/2]}
-			/>
+		  {children}
 		</group>
 	);
 }
