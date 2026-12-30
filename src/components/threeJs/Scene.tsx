@@ -8,6 +8,7 @@ import MarbleBase from "./MarbleBase";
 import { Globals } from '@react-spring/three';
 import { TOPOGRAPHY_SHAPE } from "../../hooks/useObjectByName";
 import { type Shape } from "../../hooks/useTopography";
+import Print3DButton from "./UI/Print3DButton";
 import useCameraActions from "../../hooks/useCameraActions";
 
 // https://github.com/pmndrs/react-spring/issues/1586
@@ -38,6 +39,9 @@ function Scene({
     return maxBy(shapes, "elevation")!.elevation;
   }, [shapes]);
 
+  const widthMarble = widthTerrain * 1.1;
+  const heightMarble = heightTerrain * 1.25;
+
   return (
     <Suspense fallback={<FallBackLoader/>} >
      <group
@@ -62,7 +66,18 @@ function Scene({
         }
       </group>
 
-      <MarbleBase position={[0, -0, 0]} size={[widthTerrain * 1.1, 50, heightTerrain * 1.25]} text={marbleText} />
+      <MarbleBase
+        position={[0, -0, 0]}
+        size={[widthMarble, 50, heightMarble]}
+        text={marbleText}
+      >
+        <Print3DButton
+          position={[-widthMarble/2 + 50, 0, (heightMarble)/2]}
+          shapes={shapes}
+          widthTerrain={widthTerrain}
+          heightTerrain={heightTerrain}
+        />
+      </MarbleBase>
       {/*<Frame width={widthTerrain} height={heightTerrain} depth={BaseHeight} position={[0, 0, (heightTerrain)/2]}/>*/}
     </Suspense>
   );
