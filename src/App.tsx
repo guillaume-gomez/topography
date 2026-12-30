@@ -15,9 +15,9 @@ import ToggleDayButton from "./components/ToggleDayButton";
 import Card from "./components/Card";
 import ParallaxTilt from "./components/ParallaxTilt";
 
-type AnimationProps = AnimatedProps<CSSProperties>;
+const  BASE_TERRAIN = 500;
 
-const BASE_TERRAIN = 500;
+type AnimationProps = AnimatedProps<CSSProperties>;
 
 function App() {
   const {
@@ -192,7 +192,8 @@ function App() {
                   onClick={() => {
                       onGenerate();
                     }
-                  } />
+                  }
+                />
               </Card>
               <ThreejsRenderer
                 marbleText={marbleText}

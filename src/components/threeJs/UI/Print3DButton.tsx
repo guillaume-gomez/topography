@@ -6,7 +6,7 @@ interface Print3DButtonProps {
   position: [number, number, number];
   widthTerrain: number;
   heightTerrain: number;
-  shapes: Shape[]
+  shapes: Shape[];
 }
 
 
@@ -14,9 +14,8 @@ function Print3DButton({ position, shapes, widthTerrain, heightTerrain } : Print
   const printShapes = useExportShapes({ width: widthTerrain, height: heightTerrain });
   const depth = 10;
 
-
   function print() {
-    printShapes(shapes)
+    printShapes(shapes);
   }
 
   return (
@@ -25,7 +24,7 @@ function Print3DButton({ position, shapes, widthTerrain, heightTerrain } : Print
       height={20}
       depth={depth}
       position={position}
-      onDoubleClick={print}
+      onClick={print}
     >
       <Svg 
         src={"./icons/printer.svg"}
