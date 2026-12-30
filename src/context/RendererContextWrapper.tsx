@@ -1,4 +1,4 @@
-import { createContext, useState, type ReactNode } from 'react';
+import { createContext, useState, useMemo, type ReactNode } from 'react';
 
 export type GenerationAnimationState = "started" | "ended";
 
@@ -28,15 +28,19 @@ function RendererContextWrapper({children}: Props) {
   const [generationName, _setGenerationName] = useState<string>("Guillaume Gomez");
 
   return (
-    <RendererContext value={{
-      isLight, setLight,
-      timerSwitch: 2000,
-      timerGeneration: 4000,
-      animationState, setAnimationState,
-      enableBloom, setEnableBloom,
-      hasSingleTopograhy,
-      generationName,
-    }}>
+    <RendererContext
+      value={
+        {
+          isLight, setLight,
+          timerSwitch: 2000,
+          timerGeneration: 4000,
+          animationState, setAnimationState,
+          enableBloom, setEnableBloom,
+          hasSingleTopograhy,
+          generationName,
+        }
+      }
+    >
       {children}
     </RendererContext >
   );

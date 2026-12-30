@@ -8,6 +8,7 @@ import { RendererContext } from "../../context/RendererContextWrapper";
 import { SoundsContext } from "../../context/SoundsContextWrapper";
 
 import { type Shape } from "../../hooks/useTopography";
+import useCameraActions from '../../hooks/useCameraActions';
 
 interface TopographyWrapperProps {
   shape: Shape;
@@ -35,6 +36,7 @@ function TopographyWrapper({
   heightTerrain
 } : TopographyWrapperProps)
 {
+  const { recenterCamera } = useCameraActions()
   const { numberOfLayers } = useContext(SettingsContext);
   const {
     isLight,
@@ -82,7 +84,7 @@ function TopographyWrapper({
             z: (heightTerrain - (heightTerrain * ScaleShape))/2,
             y: OriginalPosition,
             scale: ScaleShape,
-            immediate: true, 
+            immediate: true,
           });
           await next({
             x: 0,
@@ -104,6 +106,7 @@ function TopographyWrapper({
           if (!result.finished || result.cancelled) return;
           if(shape.elevation === maxElevation) {
             setAnimationState("ended");
+            recenterCamera();
           }
           stopTopographyPieceSound();
           playTopographyPieceSound();

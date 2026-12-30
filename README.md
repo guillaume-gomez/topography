@@ -59,6 +59,10 @@ Room
 
 https://sketchfab.com/3d-models/vr-gallery-1e087aa25dc742e680accb15249bd6be
 
+
+Icons 
+https://www.svgrepo.com/svg/543522/printer
+
 ## Other Rendering
 
 <img width="967" height="895" alt="Capture d’écran 2026-07-01 à 15 12 47" src="https://github.com/user-attachments/assets/2999e8bb-bf6f-4e45-9764-312f1b0d4358" />

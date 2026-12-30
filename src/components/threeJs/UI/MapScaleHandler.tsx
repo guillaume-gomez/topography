@@ -1,10 +1,11 @@
-import { useState, useContext } from "react";
-import { Html } from '@react-three/drei';
+import { useState, useContext, useRef } from "react";
 import HtmlForm from "./HtmlForm";
 import MapScale from "../MapScale";
+import { Group } from "three";
 import ColorBlobInput from "../../../components/ColorBlobInput";
 import Card from "../../../components/Card";
 import { SettingsContext } from "../../../context/SettingsContextWrapper";
+import useCameraActions from "../../../hooks/useCameraActions";
 
 interface MapScaleHandlerProps {
   position: [number, number, number];
@@ -18,10 +19,19 @@ function MapScaleHandler({ position } : MapScaleHandlerProps) {
     colorFrom,
     colorTo,
   } = useContext(SettingsContext);
+  const { centerToObject, recenterCamera } = useCameraActions();
+  const ref = useRef<Group>(null);
+
   return (
      <>
       <HtmlForm
-        onClose={() => setOpened(false)}
+        onClose={() => {
+          if (!opened) {
+            return;
+          }
+          setOpened(false);
+          recenterCamera();
+        }}
         opened={opened}
         position={[ position[0], position[1] + 32, position[2] ]}
         >
@@ -41,9 +51,13 @@ function MapScaleHandler({ position } : MapScaleHandlerProps) {
           </Card>
         </HtmlForm>
         <MapScale
+          ref={ref}
           rotation={[-Math.PI / 2, 0, 0]}
           position={position}
-          onClick={() => setOpened(true)}
+          onClick={() => {
+            setOpened(true);
+            centerToObject(ref.current!);
+          }}
         />
     </>
 

@@ -1,7 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import { useTrail } from '@react-spring/web';
 import ColorInput from "./components/ColorInput";
-import NumberInput from "./components/NumberInput";
+import Range from "./components/Range";
 import SwitchButton from "./components/SwitchButton";
 import ColorCard from "./components/colorCard/ColorCard";
 import ColorCardButton from "./components/colorCard/ColorCardButton";
@@ -195,19 +195,19 @@ function ChooseColor({ onSubmit } : ChooseColorProps) {
              <button
               className="btn btn-soft btn-secondary"
               onClick={randomColors}
+              type="button"
             >
               Random colors
             </button>
           </div>
-
-          <NumberInput
-              label="Layers"
-              onChange={(newValue) => setLayers(newValue)}
-              value={layers}
-              min={5}
-              max={15}
-              size={"input-md"}
-            />
+          <Range
+            label="Layers"
+            size="range-md"
+            onChange={(newValue) => setLayers(newValue)}
+            value={layers}
+            min={5}
+            max={20}
+          />
           <button
             className="btn btn-lg btn-primary"
             disabled={from === "" || to === ""}
